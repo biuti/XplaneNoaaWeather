@@ -5,6 +5,9 @@ import time
 
 from . import xp, __version__
 
+# plugin name
+NAME = "NOAAWeather"
+
 # alpha/beta builds log everything, releases only INFO and above
 DEBUG = any(tag in __version__.lower() for tag in ("alpha", "beta"))
 
@@ -61,10 +64,9 @@ class Throttle(logging.Filter):
 
 
 class Handler(logging.Handler):
-    """xp.log inside X-Plane, stderr in the server subprocess.
+    """xp.log inside X-Plane, stderr outside (unit tests, subprocess threads).
 
-    sys.stderr is looked up at every emit: weatherserver.py swaps it for its own
-    LogFile after startup, so the handler must not keep a reference to the old one.
+    sys.stderr is looked up at every emit, so a redirected stderr is always honoured.
     """
 
     def emit(self, record: logging.LogRecord) -> None:
@@ -80,7 +82,7 @@ class Handler(logging.Handler):
 
 def setup() -> logging.Logger:
     """Configure the plugin logger. Idempotent: a plugin reload does not stack handlers."""
-    logger = logging.getLogger("NOAAWeather")
+    logger = logging.getLogger(NAME)
     logger.setLevel(logging.DEBUG if DEBUG else logging.INFO)
     logger.propagate = False
 

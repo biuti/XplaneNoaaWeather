@@ -578,7 +578,7 @@ class Weather:
                         snow_depth = f"{'na' if snow is None or snow < 0 else round(snow, 2)}{'' if not d else f' ({d} nm from present position)'}"
                         # acc_precip = 'na' if (s.get('acc_precip') is None or s.get('acc_precip') < 0) else round(s.get('acc_precip'), 2)
                         sysinfo += [
-                            f"   elev. (ft): {elev} | pressure (hPa): {pressure} | temp (C): {surface_temp} | snow depth (m): {snow_depth}",
+                            f"   elev (ft): {elev} | pres (hPa): {pressure} | temp (C): {surface_temp} | snow depth (m): {snow_depth}",
                             ''
                         ]
                     else:
