@@ -22,4 +22,4 @@ scripts/weather.py|377624146
 scripts/weatherserver.py|256877328
 scripts/weathersource.py|939052046
 scripts/widget.py|2807193629
-version.txt|3343259661
+version.txt|3963221653
